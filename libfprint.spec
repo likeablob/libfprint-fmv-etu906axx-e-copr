@@ -1,23 +1,24 @@
 ## START: Set by rpmautospec
 ## (rpmautospec version 0.8.3)
 ## RPMAUTOSPEC: autorelease, autochangelog
-%define autorelease(e:s:pb:n) %{?-p:0.}%{lua:
-    release_number = 6;
-    base_release_number = tonumber(rpm.expand("%{?-b*}%{!?-b:1}"));
-    print(release_number + base_release_number - 1);
-}%{?-e:.%{-e*}}%{?-s:.%{-s*}}%{!?-n:%{?dist}}
+# %define autorelease(e:s:pb:n) %{?-p:0.}%{lua:
+#     release_number = 6;
+#     base_release_number = tonumber(rpm.expand("%{?-b*}%{!?-b:1}"));
+#     print(release_number + base_release_number - 1);
+# }%{?-e:.%{-e*}}%{?-s:.%{-s*}}%{!?-n:%{?dist}}
 ## END: Set by rpmautospec
 
 Name:           libfprint
 
 Version:        1.94.9
-Release:        %autorelease
+Release:        100.1.etu906axx%{?dist}
 Summary:        Toolkit for fingerprint scanner
 
 # Automatically converted from old format: LGPLv2+ - review is highly recommended.
 License:        LicenseRef-Callaway-LGPLv2+
 URL:            http://www.freedesktop.org/wiki/Software/fprint/libfprint
-Source0:        https://gitlab.freedesktop.org/libfprint/libfprint/-/archive/v%{version}/libfprint-v%{version}.tar.gz
+Source0:        https://github.com/likeablob/libfprint-fmv-etu906axx-e/archive/likeablob/feat-add-egismoc-1c7a-05b1-etu906axx-e.tar.gz
+ExcludeArch:    s390 s390x
 
 BuildRequires:  meson
 BuildRequires:  gcc
@@ -58,7 +59,7 @@ The %{name}-tests package contains tests that can be used to verify
 the functionality of the installed %{name} package.
 
 %prep
-%autosetup -S git -n libfprint-v%{version}
+%autosetup -n libfprint-fmv-etu906axx-e-likeablob-feat-add-egismoc-1c7a-05b1-etu906axx-e -p1
 
 %build
 # Include the virtual image driver for integration tests
